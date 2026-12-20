@@ -48,7 +48,7 @@ You'll need 64-bit Windows 10 or 11, a Vulkan-capable GPU and current graphics d
 | Move and look around | WASD, hold the right mouse button to look |
 | Change speed | Scroll while exploring |
 | Open settings or close a menu | Esc |
-| Browse shaders | F1 |
+| Browse shaders | F1 or Page UP & Page Down |
 | Edit fractal parameters | F2, then scroll to adjust the selected value, or Z/C |
 | Reset the view or recenter in VR | Home |
 
