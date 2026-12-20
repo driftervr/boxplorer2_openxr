@@ -1,5 +1,0 @@
-* -text
-*.bat text eol=crlf
-*.jpg binary
-*.tga binary
-*.png binary
