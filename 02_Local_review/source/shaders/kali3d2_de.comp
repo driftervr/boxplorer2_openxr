@@ -1,0 +1,79 @@
+#version 450
+#define ST_OPENXR
+#define ST_NONE
+layout(std140, set=0, binding=0) uniform FrameData {
+  vec4 basisR, basisU, basisF, origin;
+  vec4 frustum; // left, right, down, up tangents
+  vec4 viewportData; // width, height, speed, time
+  vec3 par[10]; // array stride 16
+  vec4 lightPositionPower;
+  vec4 lightDirection;
+  vec4 controls0; // min_dist, ao_eps, ao_strength, glow_strength
+  vec4 controls1; // dist_to_color, pixel_angle, min_epsilon, reserved
+  ivec4 counts; // iters, color_iters, max_steps, julia
+  ivec4 flags; // adaptive, outputIsSRGB, unused, unused
+  vec4 hudEye,hudR,hudU,hudF,hudRect;
+  ivec4 hudState;
+  uvec4 hudText[54],hudFont[214];
+  vec4 fovea,post; ivec4 postFlags; uvec4 unusedMask; uvec4 preview[648];
+  vec4 prevR,prevU,prevF,prevOrigin,prevFrustum,temporal;
+} frame;
+#define par frame.par
+#define speed frame.viewportData.z
+#define time frame.viewportData.w
+#define xres frame.viewportData.x
+#define yres frame.viewportData.y
+#define iLightPos frame.lightPositionPower.xyz
+#define iLightPower frame.lightPositionPower.w
+#define iLightDir frame.lightDirection.xyz
+#define min_dist frame.controls0.x
+#define ao_eps frame.controls0.y
+#define ao_strength frame.controls0.z
+#define glow_strength frame.controls0.w
+#define dist_to_color frame.controls1.x
+#define vr_pixel_angle frame.controls1.y
+#define vr_min_epsilon frame.controls1.z
+#define iters frame.counts.x
+#define color_iters frame.counts.y
+#define max_steps frame.counts.z
+#define julia (frame.counts.w!=0)
+#define vr_adaptive frame.flags.x
+
+vec4 ot; 
+
+//vec3 C =  //vec3(1.05);
+ //vec3(.7,.9,1.41);
+#define CVector  par[2]
+
+
+
+float map( vec3 p )
+{
+  float dr = 1.0;
+  
+  ot = vec4(1000.0); 
+  float r2;
+  vec3 C = (abs(CVector));
+  
+  for( int i=0; i<iters; i++ )
+  {
+    r2 = max(dot(p, p),1e-12);
+    if(r2>100.) break;
+
+    ot = min( ot, vec4(abs(p),r2) );
+
+    //Kali formula 
+    p= abs(p)/r2-C; 
+
+    dr= dr/r2;  // _not_ /length(p)
+  } 
+  return .1*(abs(p.x)+abs(p.y))*length(p)/dr;
+  //return .15*length(p.xz)*length(p.xy)/dr;
+  //return .125*sqrt(r2)*log(r2)/dr;
+  //return .1*length(p)/dr;
+}
+
+
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=5) buffer ProbeResult {float distance;} result;
+void main(){float v=abs(map(vec3(frame.basisR.w,frame.basisU.w,frame.basisF.w)));result.distance=(isnan(v)||isinf(v))?uintBitsToFloat(0x7fc00000u):v;}

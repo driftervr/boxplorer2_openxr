@@ -1,0 +1,55 @@
+#version 450
+layout(std140, set=0, binding=0) uniform FrameData {
+  vec4 basisR, basisU, basisF, origin;
+  vec4 frustum; // left, right, down, up tangents
+  vec4 viewportData; // width, height, speed, time
+  vec3 par[10]; // array stride 16
+  vec4 lightPositionPower;
+  vec4 lightDirection;
+  vec4 controls0; // min_dist, ao_eps, ao_strength, glow_strength
+  vec4 controls1; // dist_to_color, pixel_angle, min_epsilon, reserved
+  ivec4 counts; // iters, color_iters, max_steps, julia
+  ivec4 flags; // adaptive, outputIsSRGB, unused, unused
+  vec4 hudEye,hudR,hudU,hudF,hudRect;
+  ivec4 hudState;
+  uvec4 hudText[54],hudFont[214];
+  vec4 fovea,post; ivec4 postFlags; uvec4 unusedMask; uvec4 preview[648];
+  vec4 prevR,prevU,prevF,prevOrigin,prevFrustum,temporal;
+} frame;
+layout(set=0,binding=1) uniform sampler2D sourceColor;
+layout(rgba16f,set=0,binding=2) uniform writeonly image2D fsrColor;
+layout(r32f,set=0,binding=7) uniform writeonly image2D depthOut;
+layout(rg32f,set=0,binding=8) uniform writeonly image2D motionOut;
+layout(local_size_x=8,local_size_y=8) in;
+void main(){
+ ivec2 px=ivec2(gl_GlobalInvocationID.xy),size=ivec2(frame.viewportData.xy);
+ if(any(greaterThanEqual(px,size)))return;
+ vec2 uv=(vec2(px)+.5+frame.temporal.xy)/vec2(size);
+ vec3 ray=normalize(frame.basisF.xyz+frame.basisR.xyz*mix(frame.frustum.x,frame.frustum.y,uv.x)+frame.basisU.xyz*mix(frame.frustum.w,frame.frustum.z,uv.y));
+ vec4 raw=texelFetch(sourceColor,px,0);
+ vec3 c=clamp(raw.rgb,0.,1.);
+ c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));
+ imageStore(fsrColor,px,vec4(c,1.));
+ float d=raw.a;
+ bool hit=d>=0.&&!isnan(d)&&!isinf(d)&&d<40.;
+ // Decode log depth robustly close to the camera (avoid exp2(d)-1 cancellation).
+ float x=d*.6931471805599453;
+ float scaledDistance=hit?(d<.001?x*(1.+.5*x):exp2(d)-1.):0.;
+ float distance=scaledDistance*max(frame.post.x,1e-10);
+ float z=scaledDistance*dot(ray,frame.basisF.xyz);
+ const float n=.001,f=10000.;float depth=hit?clamp(f/(f-n)-f*n/((f-n)*max(n,z)),0.,1.):1.;
+ // Homogeneous rescaling leaves the projected UV unchanged, including
+ // when the scene's world units become extremely small. The old absolute
+ // pz epsilon rejected valid vectors during deep zooms.
+ vec3 delta=frame.prevOrigin.xyz;
+ float mag=max(distance,max(abs(delta.x),max(abs(delta.y),abs(delta.z))));
+ vec3 rel=hit&&mag>0.?delta/mag+ray*(distance/mag):ray;
+ float pz=dot(rel,frame.prevF.xyz);vec2 motion=vec2(0.);
+ if(frame.temporal.z<.5&&pz>1e-6&&(!hit||mag>0.)){
+  vec2 t=vec2(dot(rel,frame.prevR.xyz),dot(rel,frame.prevU.xyz))/pz;
+  vec2 prevUV=vec2((t.x-frame.prevFrustum.x)/(frame.prevFrustum.y-frame.prevFrustum.x),(frame.prevFrustum.w-t.y)/(frame.prevFrustum.w-frame.prevFrustum.z));
+  motion=clamp((prevUV-uv)*vec2(size),vec2(-32768.),vec2(32768.));
+  if(any(isnan(motion))||any(isinf(motion)))motion=vec2(0.);
+ }
+ imageStore(depthOut,px,vec4(depth));imageStore(motionOut,px,vec4(motion,0.,0.));
+}

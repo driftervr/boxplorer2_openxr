@@ -1,0 +1,143 @@
+#version 450
+#define ST_OPENXR
+#define ST_NONE
+layout(std140, set=0, binding=0) uniform FrameData {
+  vec4 basisR, basisU, basisF, origin;
+  vec4 frustum; // left, right, down, up tangents
+  vec4 viewportData; // width, height, speed, time
+  vec3 par[10]; // array stride 16
+  vec4 lightPositionPower;
+  vec4 lightDirection;
+  vec4 controls0; // min_dist, ao_eps, ao_strength, glow_strength
+  vec4 controls1; // dist_to_color, pixel_angle, min_epsilon, reserved
+  ivec4 counts; // iters, color_iters, max_steps, julia
+  ivec4 flags; // adaptive, outputIsSRGB, unused, unused
+  vec4 hudEye,hudR,hudU,hudF,hudRect;
+  ivec4 hudState;
+  uvec4 hudText[54],hudFont[214];
+  vec4 fovea,post; ivec4 postFlags; uvec4 unusedMask; uvec4 preview[648];
+} frame;
+#define par frame.par
+#define speed frame.viewportData.z
+#define time frame.viewportData.w
+#define xres frame.viewportData.x
+#define yres frame.viewportData.y
+#define iLightPos frame.lightPositionPower.xyz
+#define iLightPower frame.lightPositionPower.w
+#define iLightDir frame.lightDirection.xyz
+#define min_dist frame.controls0.x
+#define ao_eps frame.controls0.y
+#define ao_strength frame.controls0.z
+#define glow_strength frame.controls0.w
+#define dist_to_color frame.controls1.x
+#define vr_pixel_angle frame.controls1.y
+#define vr_min_epsilon frame.controls1.z
+#define iters frame.counts.x
+#define color_iters frame.counts.y
+#define max_steps frame.counts.z
+#define julia (frame.counts.w!=0)
+#define vr_adaptive frame.flags.x
+vec3 eye,dir; float zoom;
+// Fractal Condos by eiffie, https://www.shadertoy.com/view/ldSSDV
+// This is a test of an auto-overstep method and lighting without normals.
+// You can test the speed difference by commenting this out:
+#define USE_OVERSTEP
+#define BISECT_ERROR
+// v3 added fast anti-alias where the first ray finds the starting depth
+#define NUMRAYS 1
+
+
+
+                  
+vec2 iResolution = vec2(xres, yres);
+
+//#define time iGlobalTime
+#define size iResolution
+
+vec2 rep(vec2 p, vec2 a){return abs(mod(p+a,a*2.0)-a);}
+
+float DE(vec3 z0){//a mod of amazing surface by kali ... a mod of amazingBox by tglad
+	z0.xz=rep(z0.xz,vec2(4.25,4.25));
+	vec4 z = vec4(z0,1.0),c=vec4(0.0,1.0,0.8,0.0);
+	float dS=1000.0,dB=z0.y+1.41;
+	for (int n = 0; n < iters; n++) {
+		z.xz=clamp(z.xz, -1.0, 1.0) *2.0-z.xz;
+		z*=2.0/clamp(dot(z.xyz,z.xyz),1.0,1.18);
+		z+=c;
+		dS=min(dS,(length(max(abs(z.xyz)-vec3(0.82,2.83,0.82),0.0))-0.33)/z.w);
+	}
+	float dG=dS+0.037;//interior is glass
+	z.xyz=abs(mod(z.xyz,0.4)-0.2);
+	dS=max(dS,-max(z.y-0.16,min(z.x,z.z)-0.15)/z.w);//cut out windows
+	return min(dS,min(dG,dB))*0.95;
+}
+float CE(vec3 z0, out vec3 mcol, out bool bLite){//same as DE for coloring
+	z0.xz=rep(z0.xz,vec2(4.25,4.25));
+	vec4 z = vec4(z0,1.0),c=vec4(0.0,1.0,0.8,0.0);
+	float dS=1000.0,dB=z0.y+1.41;
+	for (int n = 0; n < iters; n++) {
+		z.xz=clamp(z.xz, -1.0, 1.0) *2.0-z.xz;
+		z*=2.0/clamp(dot(z.xyz,z.xyz),1.0,1.18);
+		z+=c;
+		if(n==2)mcol=vec3(0.6+abs(fract(z.x*z.y*0.5)*0.4-0.2));
+		dS=min(dS,(length(max(abs(z.xyz)-vec3(0.82,2.83,0.82),0.0))-0.33)/z.w);
+	}
+	float dG=dS+0.037;
+	c=floor(z*2.5);
+	z.xyz=abs(mod(z.xyz,0.4)-0.2);
+	dS=max(dS,-max(z.y-0.16,min(z.x,z.z)-0.15)/z.w);
+	if(dB<dS)mcol=vec3(0.5);
+	else mcol*=vec3(1.0,0.9,0.7);
+	bLite=false;
+	if(dG<dS && dG<dB){
+		mcol=vec3(0.3,0.4+fract((c.x+c.z-c.y)*0.32454213)*0.3,0.5)*30.0*(sqrt(z.z)+0.13)*pow(dS-dG,0.6);
+		if(sin((1.0+time*0.01)*(4.0*c.x-c.y+3.0*c.z))<-0.8)bLite=true;
+	}
+	return min(dS,min(dG,dB));
+}
+float ShadAO(vec3 ro, vec3 rd, float rnd){
+	float res=1.0,t=0.01*rnd;
+	for(int i=0;i<10;i++){
+		float d=DE(ro+rd*t)*2.0+0.01;
+		res=min(res,(d*d)/(t*t));
+		t+=d;
+	}
+	return clamp(res,0.1,1.0);
+}
+float fakefbm(vec2 p){
+	return 0.5+0.5*(sin(p.x+cos(p.y))+sin(p.y+cos(p.x)));
+}
+//camera bs
+mat3 lookat(vec3 fw,vec3 up){
+	fw=normalize(fw);vec3 rt=normalize(cross(fw,up));return mat3(rt,cross(rt,fw),fw);
+}
+float getZ(float t){
+	t=mod(t,6.0)-3.0;
+	float s=sign(t);
+	t=abs(t);
+	if(t>2.0)return 0.45*s;
+	else if(t>1.0)return 4.125*s;
+	return 1.55*s;
+}
+vec3 path(float t){
+	vec3 p=vec3(0.0);
+	p.x=cos(3.1416*t)*4.25;
+	float w=mod(t/6.0,2.0);
+	if(w<1.0){
+		float z1=getZ(t),z2=getZ(t+sign(fract(t)-0.5));
+		z2=(z1+z2)*0.5;
+		p.z=mix(z1,z2,pow(2.0*abs(fract(t)-0.5),8.0));
+	}else{
+		p.z=-sin(3.1416*t)*3.75;
+		p.y=3.0*(1.0-2.0*abs(w-1.5));
+	}
+	p.y=mix(-0.52,p.y+sin(5.0*t),clamp(abs(abs(p.z)-4.125)*0.4,0.0,1.0));
+	p.y=min(p.y,2.0+sin(t*10.0));
+	return p;
+}
+
+ 
+
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=5) buffer ProbeResult {float distance;} result;
+void main(){vec3 p=vec3(frame.basisR.w,frame.basisU.w,frame.basisF.w);eye=p;dir=frame.basisF.xyz;result.distance=abs(DE(p))-0.001;}

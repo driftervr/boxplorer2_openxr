@@ -1,0 +1,82 @@
+#version 450
+#define ST_OPENXR
+#define ST_NONE
+layout(std140, set=0, binding=0) uniform FrameData {
+  vec4 basisR, basisU, basisF, origin;
+  vec4 frustum; // left, right, down, up tangents
+  vec4 viewportData; // width, height, speed, time
+  vec3 par[10]; // array stride 16
+  vec4 lightPositionPower;
+  vec4 lightDirection;
+  vec4 controls0; // min_dist, ao_eps, ao_strength, glow_strength
+  vec4 controls1; // dist_to_color, pixel_angle, min_epsilon, reserved
+  ivec4 counts; // iters, color_iters, max_steps, julia
+  ivec4 flags; // adaptive, outputIsSRGB, unused, unused
+  vec4 hudEye,hudR,hudU,hudF,hudRect;
+  ivec4 hudState;
+  uvec4 hudText[54],hudFont[214];
+  vec4 fovea,post; ivec4 postFlags; uvec4 unusedMask; uvec4 preview[648];
+  vec4 prevR,prevU,prevF,prevOrigin,prevFrustum,temporal;
+} frame;
+#define par frame.par
+#define speed frame.viewportData.z
+#define time frame.viewportData.w
+#define xres frame.viewportData.x
+#define yres frame.viewportData.y
+#define iLightPos frame.lightPositionPower.xyz
+#define iLightPower frame.lightPositionPower.w
+#define iLightDir frame.lightDirection.xyz
+#define min_dist frame.controls0.x
+#define ao_eps frame.controls0.y
+#define ao_strength frame.controls0.z
+#define glow_strength frame.controls0.w
+#define dist_to_color frame.controls1.x
+#define vr_pixel_angle frame.controls1.y
+#define vr_min_epsilon frame.controls1.z
+#define iters frame.counts.x
+#define color_iters frame.counts.y
+#define max_steps frame.counts.z
+#define julia (frame.counts.w!=0)
+#define vr_adaptive frame.flags.x
+
+const float ddetail=.00002;
+const float Scale=2.;
+
+#define lightdirVector par[1]
+#define colambColor par[2]
+#define coldiffColor par[3]
+#define colspecColor par[4]
+#define ptxVector par[5]
+
+float ot=0.;
+float det=0.;
+
+float hitfloor=0.;
+float surfaceT=-1.;
+
+float de(vec3 pos) {
+	hitfloor=0.;
+	vec3 p=pos;
+	p.xz=abs(.5-mod(pos.xz,1.))+.01;
+	float DEfactor=1.;
+	ot=1000.;
+	for (int i=0; i<iters; i++) {
+		p = abs(p)-vec3(0.,2.,0.);  
+		float r2 = dot(p, p);
+		ot = min(ot,abs(length(p)));
+		float sc=Scale/clamp(r2,0.4,1.);
+		p*=sc; 
+		DEfactor*=sc;
+		p = p - ptxVector;
+	}
+	float fl=pos.y-3.013;
+	float d=min(fl,length(p)/DEfactor-.0005);
+	d=min(d,-pos.y+3.9);
+	if (abs(d-fl)<.0001) hitfloor=1.;
+	return d;
+}
+
+
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=5) buffer ProbeResult {float distance;} result;
+void main(){float v=abs(de(vec3(frame.basisR.w,frame.basisU.w,frame.basisF.w)));result.distance=(isnan(v)||isinf(v))?uintBitsToFloat(0x7fc00000u):v;}

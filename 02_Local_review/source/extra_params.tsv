@@ -1,0 +1,378 @@
+pkleinian	0	0	DEoffset
+pkleinian	0	1	Size
+pkleinian	1	0	CSizeVector X
+pkleinian	1	1	CSizeVector Y
+pkleinian	1	2	CSizeVector Z
+pkleinian	2	0	CVector X
+pkleinian	2	1	CVector Y
+pkleinian	2	2	CVector Z
+pkleinian	4	0	Par 4.X
+pkleinian	4	1	Par 4.Y
+pkleinian	4	2	Par 4.Z
+pkleinian	5	0	TThickness
+pkleinian	6	0	PKColor X
+pkleinian	6	1	PKColor Y
+pkleinian	6	2	PKColor Z
+pkleinian	7	0	ColRatio
+pkleinian	8	0	Ziter
+pkleinian	8	1	Zmult
+pkleinian	9	0	DIST_MULTIPLIER
+pkleinian	9	1	Par 9.Y
+pkleinian2	0	0	DEoffset
+pkleinian2	0	1	Size
+pkleinian2	1	0	Par 1.X
+pkleinian2	1	1	Par 1.Y
+pkleinian2	2	0	Par 2.X
+pkleinian2	2	1	Par 2.Y
+pkleinian2	3	0	Par 3.X
+pkleinian2	3	1	Par 3.Y
+pkleinian2	4	0	Par 4.X
+pkleinian2	4	1	Par 4.Y
+pkleinian2	5	0	TThickness
+pkleinian2	5	1	Par 5.Y
+pkleinian2	6	0	Par 6.X
+pkleinian2	6	1	Par 6.Y
+pkleinian2	7	0	Par 7.X
+pkleinian2	7	1	Par 7.Y
+pkleinian2	8	0	Par 8.X
+pkleinian2	8	1	Zmult
+pkleinian2	9	0	DIST_MULTIPLIER
+pkleinian2	9	1	Par 9.Y
+pkleinian_menger2	0	0	MenSCALE
+pkleinian_menger2	0	1	Size
+pkleinian_menger2	1	0	Par 1.X
+pkleinian_menger2	1	1	Par 1.Y
+pkleinian_menger2	2	0	Par 2.X
+pkleinian_menger2	2	1	Par 2.Y
+pkleinian_menger2	3	0	Par 3.X
+pkleinian_menger2	3	1	Par 3.Y
+pkleinian_menger2	4	0	Par 4.X
+pkleinian_menger2	4	1	Par 4.Y
+pkleinian_menger2	5	0	Siz
+pkleinian_menger2	5	1	Par 5.Y
+pkleinian_menger2	6	0	Par 6.X
+pkleinian_menger2	6	1	Par 6.Y
+pkleinian_menger2	7	0	Par 7.X
+pkleinian_menger2	7	1	Par 7.Y
+pkleinian_menger2	8	0	Par 8.X
+pkleinian_menger2	8	1	Par 8.Y
+pkleinian_menger2	9	0	DIST_MULTIPLIER
+pkleinian_menger2	9	1	MenIters
+spentfuelrods	0	0	DEoffset
+spentfuelrods	0	1	Size
+spentfuelrods	1	0	CSizeVector X
+spentfuelrods	1	1	CSizeVector Y
+spentfuelrods	1	2	CSizeVector Z
+spentfuelrods	2	0	CVector X
+spentfuelrods	2	1	CVector Y
+spentfuelrods	2	2	CVector Z
+spentfuelrods	4	0	Par 4.X
+spentfuelrods	4	1	Par 4.Y
+spentfuelrods	4	2	Par 4.Z
+spentfuelrods	5	0	TThickness
+spentfuelrods	6	0	PKColor X
+spentfuelrods	6	1	PKColor Y
+spentfuelrods	6	2	PKColor Z
+spentfuelrods	7	0	ColRatio
+spentfuelrods	8	0	Ziter
+spentfuelrods	8	1	Zmult
+spentfuelrods	9	0	DIST_MULTIPLIER
+spentfuelrods	9	1	Par 9.Y
+menger_sphere	0	1	DE_EPS
+menger_sphere	0	2	Angle
+menger_sphere	1	0	lightVector X
+menger_sphere	1	1	lightVector Y
+menger_sphere	1	2	lightVector Z
+menger_sphere	2	0	surfaceColor1 X
+menger_sphere	2	1	surfaceColor1 Y
+menger_sphere	2	2	surfaceColor1 Z
+menger_sphere	3	0	surfaceColor2 X
+menger_sphere	3	1	surfaceColor2 Y
+menger_sphere	3	2	surfaceColor2 Z
+menger_sphere	4	0	surfaceColor3 X
+menger_sphere	4	1	surfaceColor3 Y
+menger_sphere	4	2	surfaceColor3 Z
+menger_sphere	5	0	specularColor X
+menger_sphere	5	1	specularColor Y
+menger_sphere	5	2	specularColor Z
+menger_sphere	6	0	glowColor X
+menger_sphere	6	1	glowColor Y
+menger_sphere	6	2	glowColor Z
+menger_sphere	7	0	backgroundColor X
+menger_sphere	7	1	backgroundColor Y
+menger_sphere	7	2	backgroundColor Z
+menger_sphere	8	0	offset
+menger_sphere	8	1	scale
+menger_sphere	8	2	INTRA_D
+menger_sphere	9	0	rotationVector X
+menger_sphere	9	1	rotationVector Y
+menger_sphere	9	2	rotationVector Z
+colonoscopy	0	0	MINRAD2
+colonoscopy	0	1	SCALE
+colonoscopy	0	2	rotationAngle
+colonoscopy	1	0	surfaceColor1 X
+colonoscopy	1	1	surfaceColor1 Y
+colonoscopy	1	2	surfaceColor1 Z
+colonoscopy	2	0	rotationVector X
+colonoscopy	2	1	rotationVector Y
+colonoscopy	2	2	rotationVector Z
+colonoscopy	3	0	surfaceColor2 X
+colonoscopy	3	1	surfaceColor2 Y
+colonoscopy	3	2	surfaceColor2 Z
+colonoscopy	4	0	surfaceColor3 X
+colonoscopy	4	1	surfaceColor3 Y
+colonoscopy	4	2	surfaceColor3 Z
+colonoscopy	5	0	glowColor X
+colonoscopy	5	1	glowColor Y
+colonoscopy	5	2	glowColor Z
+colonoscopy	6	0	lightVector X
+colonoscopy	6	1	lightVector Y
+colonoscopy	6	2	lightVector Z
+colonoscopy	7	0	backgroundColor X
+colonoscopy	7	1	backgroundColor Y
+colonoscopy	7	2	backgroundColor Z
+colonoscopy	8	0	LoDbase
+colonoscopy	8	1	LoDpow
+colonoscopy	9	1	fogStrength
+mandelbulb	0	0	Power
+mandelbulb	0	1	Bailout
+mandelbulb	1	0	JuliaVector X
+mandelbulb	1	1	JuliaVector Y
+mandelbulb	1	2	JuliaVector Z
+mandelbulb	3	0	glowColor X
+mandelbulb	3	1	glowColor Y
+mandelbulb	3	2	glowColor Z
+mandelbulb	4	0	surfaceColor1 X
+mandelbulb	4	1	surfaceColor1 Y
+mandelbulb	4	2	surfaceColor1 Z
+mandelbulb	5	0	surfaceColor2 X
+mandelbulb	5	1	surfaceColor2 Y
+mandelbulb	5	2	surfaceColor2 Z
+mandelbulb	6	0	surfaceColor3 X
+mandelbulb	6	1	surfaceColor3 Y
+mandelbulb	6	2	surfaceColor3 Z
+mandelbulb	7	0	specularColor X
+mandelbulb	7	1	specularColor Y
+mandelbulb	7	2	specularColor Z
+mandelbulb	8	2	DIST_MULTIPLIER
+mandelbulb	9	0	lightVector X
+mandelbulb	9	1	lightVector Y
+mandelbulb	9	2	lightVector Z
+apollonian	0	0	ss
+ancient_temple	1	0	Light direction X
+ancient_temple	1	1	Light direction Y
+ancient_temple	1	2	Light direction Z
+ancient_temple	2	0	Ambient color X
+ancient_temple	2	1	Ambient color Y
+ancient_temple	2	2	Ambient color Z
+ancient_temple	3	0	Diffuse color X
+ancient_temple	3	1	Diffuse color Y
+ancient_temple	3	2	Diffuse color Z
+ancient_temple	4	0	Specular color X
+ancient_temple	4	1	Specular color Y
+ancient_temple	4	2	Specular color Z
+ancient_temple	5	0	Fractal offset X
+ancient_temple	5	1	Fractal offset Y
+ancient_temple	5	2	Fractal offset Z
+kali3d2	2	0	Formula C X
+kali3d2	2	1	Formula C Y
+kali3d2	2	2	Formula C Z
+legacy_spuds	0	0	Scale
+legacy_spuds	1	0	fixedRadius2
+legacy_spuds	1	1	minRadius2
+legacy_spuds	2	0	foldingLimit1
+legacy_spuds	2	1	foldingLimit2
+legacy_spuds	5	0	Power
+legacy_spuds	5	1	ZMUL
+legacy_spuds	8	2	REFACTOR
+legacy_spuds	9	0	DIST_MULTIPLIER
+legacy_spuds	9	2	REFITER
+legacy_alexl	0	0	MB_MINRAD2
+legacy_alexl	0	1	MB_SCALE
+legacy_alexl	0	2	MB_MINRAD1
+legacy_alexl	1	0	JuliaVector.x
+legacy_alexl	1	1	JuliaVector.y
+legacy_alexl	1	2	JuliaVector.z
+legacy_alexl	3	0	rotationVector.x
+legacy_alexl	3	1	rotationVector.y
+legacy_alexl	3	2	rotationVector.z
+legacy_alexl	4	0	rotationAngle
+legacy_alexl	8	2	DIST_MULTIPLIER
+legacy_blend_menger_sphere	0	0	MINRAD2
+legacy_blend_menger_sphere	0	1	SCALE
+legacy_blend_menger_sphere	1	1	MENGER_SIZ
+legacy_blend_menger_sphere	2	0	MENGER_SY
+legacy_blend_menger_sphere	2	1	MENGER_SX
+legacy_blend_menger_sphere	3	1	MENGER_SZ
+legacy_blend_menger_sphere	4	0	PAR 4.X
+legacy_blend_menger_sphere	4	1	PAR 4.Y
+legacy_blend_menger_sphere	9	0	DIST_MULTIPLIER
+legacy_boxplorer	0	0	MINRAD2
+legacy_boxplorer	0	1	SCALE
+legacy_icosakifs_cfg_data	0	0	MINRAD2
+legacy_icosakifs_cfg_data	0	1	SCALE
+legacy_icosakifs_cfg_data	2	0	PAR 2.X
+legacy_icosakifs_cfg_data	2	1	PAR 2.Y
+legacy_icosakifs_cfg_data	3	0	Angle
+legacy_icosakifs_cfg_data	3	1	PAR 3.Y
+legacy_icosakifs_cfg_data	4	0	scale
+legacy_icosakifs_cfg_data	5	0	prefolds
+legacy_icosakifs_cfg_data	6	0	CX
+legacy_icosakifs_cfg_data	7	0	CY
+legacy_knighty_mandel	0	0	SLOPE
+legacy_knighty_mandel	0	1	DIST_MULTIPLIER
+legacy_knighty_pkleinian_menger	0	0	MenSCALE
+legacy_knighty_pkleinian_menger	0	1	Size
+legacy_knighty_pkleinian_menger	1	0	PAR 1.X
+legacy_knighty_pkleinian_menger	1	1	PAR 1.Y
+legacy_knighty_pkleinian_menger	2	0	PAR 2.X
+legacy_knighty_pkleinian_menger	2	1	PAR 2.Y
+legacy_knighty_pkleinian_menger	3	0	PAR 3.X
+legacy_knighty_pkleinian_menger	3	1	PAR 3.Y
+legacy_knighty_pkleinian_menger	4	0	PAR 4.X
+legacy_knighty_pkleinian_menger	4	1	PAR 4.Y
+legacy_knighty_pkleinian_menger	5	0	Siz
+legacy_knighty_pkleinian_menger	5	1	PAR 5.Y
+legacy_knighty_pkleinian_menger	6	0	PAR 6.X
+legacy_knighty_pkleinian_menger	6	1	PAR 6.Y
+legacy_knighty_pkleinian_menger	7	1	PAR 7.Y
+legacy_knighty_pkleinian_menger	9	0	DIST_MULTIPLIER
+legacy_knighty_pkleinian_menger	9	1	MenIters
+legacy_mandalabeth_1522	0	0	PAR 0.X
+legacy_mandalabeth_1522	0	2	SIGN
+legacy_mandalabeth_1522	1	0	lightVector.x
+legacy_mandalabeth_1522	1	1	lightVector.y
+legacy_mandalabeth_1522	1	2	lightVector.z
+legacy_mandalabeth_1522	2	0	surfaceColor1.x
+legacy_mandalabeth_1522	2	1	surfaceColor1.y
+legacy_mandalabeth_1522	2	2	surfaceColor1.z
+legacy_mandalabeth_1522	3	0	surfaceColor2.x
+legacy_mandalabeth_1522	3	1	surfaceColor2.y
+legacy_mandalabeth_1522	3	2	surfaceColor2.z
+legacy_mandalabeth_1522	4	0	surfaceColor3.x
+legacy_mandalabeth_1522	4	1	surfaceColor3.y
+legacy_mandalabeth_1522	4	2	surfaceColor3.z
+legacy_mandalabeth_1522	5	0	specularColor.x
+legacy_mandalabeth_1522	5	1	specularColor.y
+legacy_mandalabeth_1522	5	2	specularColor.z
+legacy_mandalabeth_1522	6	0	glowColor.x
+legacy_mandalabeth_1522	6	1	glowColor.y
+legacy_mandalabeth_1522	6	2	glowColor.z
+legacy_mandalabeth_1522	7	0	backgroundColor.x
+legacy_mandalabeth_1522	7	1	backgroundColor.y
+legacy_mandalabeth_1522	7	2	backgroundColor.z
+legacy_marius_1_cfg_data	0	0	MINRAD2
+legacy_marius_1_cfg_data	0	1	SCALE
+legacy_marius_1_cfg_data	2	0	PAR 2.X
+legacy_marius_1_cfg_data	2	1	PAR 2.Y
+legacy_marius_1_cfg_data	3	0	PAR 3.X
+legacy_marius_1_cfg_data	3	1	PAR 3.Y
+legacy_marius_1_cfg_data	8	0	PAR 8.X
+legacy_marius_1_cfg_data	8	1	PAR 8.Y
+legacy_marius_1_cfg_data	9	0	PAR 9.X
+legacy_marius_1_cfg_data	9	1	PAR 9.Y
+legacy_marius_2_cfg_data	0	0	MINRAD2
+legacy_marius_2_cfg_data	0	1	SCALE
+legacy_marius_2_cfg_data	2	0	PAR 2.X
+legacy_marius_2_cfg_data	2	1	PAR 2.Y
+legacy_marius_2_cfg_data	3	0	PAR 3.X
+legacy_marius_2_cfg_data	3	1	PAR 3.Y
+legacy_marius_2_cfg_data	8	0	PAR 8.X
+legacy_marius_2_cfg_data	8	1	PAR 8.Y
+legacy_marius_2_cfg_data	9	0	PAR 9.X
+legacy_marius_2_cfg_data	9	1	PAR 9.Y
+legacy_marius_3_cfg_data	0	0	MINRAD2
+legacy_marius_3_cfg_data	0	1	SCALE
+legacy_marius_3_cfg_data	0	2	rotationAngle
+legacy_marius_3_cfg_data	1	0	surfaceColor1.x
+legacy_marius_3_cfg_data	1	1	surfaceColor1.y
+legacy_marius_3_cfg_data	1	2	surfaceColor1.z
+legacy_marius_3_cfg_data	2	0	rotationVector.x
+legacy_marius_3_cfg_data	2	1	rotationVector.y
+legacy_marius_3_cfg_data	2	2	rotationVector.z
+legacy_marius_3_cfg_data	3	0	surfaceColor2.x
+legacy_marius_3_cfg_data	3	1	surfaceColor2.y
+legacy_marius_3_cfg_data	3	2	surfaceColor2.z
+legacy_marius_3_cfg_data	4	0	surfaceColor3.x
+legacy_marius_3_cfg_data	4	1	surfaceColor3.y
+legacy_marius_3_cfg_data	4	2	surfaceColor3.z
+legacy_marius_3_cfg_data	5	0	glowColor.x
+legacy_marius_3_cfg_data	5	1	glowColor.y
+legacy_marius_3_cfg_data	5	2	glowColor.z
+legacy_marius_3_cfg_data	6	0	lightVector.x
+legacy_marius_3_cfg_data	6	1	lightVector.y
+legacy_marius_3_cfg_data	6	2	lightVector.z
+legacy_marius_3_cfg_data	7	0	backgroundColor.x
+legacy_marius_3_cfg_data	7	1	backgroundColor.y
+legacy_marius_3_cfg_data	7	2	backgroundColor.z
+legacy_marius_3_cfg_data	8	0	LoDbase
+legacy_marius_3_cfg_data	8	1	LoDpow
+legacy_marius_3_cfg_data	9	1	fogStrength
+legacy_octakifs	1	0	surfaceColor1.x
+legacy_octakifs	1	1	surfaceColor1.y
+legacy_octakifs	1	2	surfaceColor1.z
+legacy_octakifs	2	0	surfaceColor2.x
+legacy_octakifs	2	1	surfaceColor2.y
+legacy_octakifs	2	2	surfaceColor2.z
+legacy_octakifs	3	0	PAR 3.X
+legacy_octakifs	3	1	PAR 3.Y
+legacy_octakifs	4	0	scale
+legacy_octakifs	5	0	glowColor.x
+legacy_octakifs	5	1	glowColor.y
+legacy_octakifs	5	2	glowColor.z
+legacy_octakifs	6	0	surfaceColor3.x
+legacy_octakifs	6	1	surfaceColor3.y
+legacy_octakifs	6	2	surfaceColor3.z
+legacy_octakifs	7	0	CY
+legacy_octakifs	7	1	CX
+legacy_octakifs	8	0	CZ
+legacy_octakifs	8	1	PAR 8.Y
+legacy_rotmenger	0	0	MINRAD2
+legacy_rotmenger	0	1	SCALE
+legacy_rotmenger	2	0	PAR 2.X
+legacy_rotmenger	2	1	PAR 2.Y
+legacy_rotmenger	3	0	Angle
+legacy_rotmenger	3	1	PAR 3.Y
+legacy_rotmenger	4	0	scale
+legacy_rotmenger	6	0	CX
+legacy_rotmenger	7	0	CY
+legacy_rotmenger	8	0	CZ
+legacy_shadertoy_coyote	0	0	Scale1
+legacy_shadertoy_coyote	0	1	Scale2
+legacy_shadertoy_coyote	0	2	Scale3
+legacy_shadertoy_coyote	1	0	powerVector.x
+legacy_shadertoy_coyote	1	1	powerVector.y
+legacy_shadertoy_coyote	1	2	powerVector.z
+legacy_shadertoy_dedof	1	0	aperature
+legacy_shadertoy_dedof	1	1	focalDistance
+legacy_shadertoy_dedof	2	0	shadowCone
+legacy_shadertoy_fuzzyfield	1	0	aperature
+legacy_shadertoy_fuzzyfield	1	1	focalDistance
+legacy_shadertoy_fuzzyfield	2	1	fudgeFactor
+legacy_shadertoy_socdel	1	0	aperture
+legacy_shadertoy_socdel	1	1	focalDistance
+legacy_shadertoy_socdel	2	1	fudgeFactor
+legacy_speelplaats_kalibox3d	0	0	MINRAD2
+legacy_speelplaats_kalibox3d	0	1	SCALE
+legacy_speelplaats_kalibox3d	1	0	tx
+legacy_speelplaats_kalibox3d	1	1	ty
+legacy_speelplaats_kalibox3d	2	1	tz
+legacy_speelplaats_kalibox3d	3	0	backgroundColor.x
+legacy_speelplaats_kalibox3d	3	1	backgroundColor.y
+legacy_speelplaats_kalibox3d	3	2	backgroundColor.z
+legacy_speelplaats_kalibox3d	4	0	surfaceColor1.x
+legacy_speelplaats_kalibox3d	4	1	surfaceColor1.y
+legacy_speelplaats_kalibox3d	4	2	surfaceColor1.z
+legacy_speelplaats_kalibox3d	5	0	surfaceColor2.x
+legacy_speelplaats_kalibox3d	5	1	surfaceColor2.y
+legacy_speelplaats_kalibox3d	5	2	surfaceColor2.z
+legacy_speelplaats_kalibox3d	6	0	surfaceColor3.x
+legacy_speelplaats_kalibox3d	6	1	surfaceColor3.y
+legacy_speelplaats_kalibox3d	6	2	surfaceColor3.z
+legacy_speelplaats_kalibox3d	7	0	specularColor.x
+legacy_speelplaats_kalibox3d	7	1	specularColor.y
+legacy_speelplaats_kalibox3d	7	2	specularColor.z
+legacy_speelplaats_kalibox3d	8	0	glowColor.x
+legacy_speelplaats_kalibox3d	8	1	glowColor.y
+legacy_speelplaats_kalibox3d	8	2	glowColor.z
+

@@ -1,0 +1,62 @@
+#version 450
+#define ST_OPENXR
+#define ST_NONE
+layout(std140, set=0, binding=0) uniform FrameData {
+  vec4 basisR, basisU, basisF, origin;
+  vec4 frustum; // left, right, down, up tangents
+  vec4 viewportData; // width, height, speed, time
+  vec3 par[10]; // array stride 16
+  vec4 lightPositionPower;
+  vec4 lightDirection;
+  vec4 controls0; // min_dist, ao_eps, ao_strength, glow_strength
+  vec4 controls1; // dist_to_color, pixel_angle, min_epsilon, reserved
+  ivec4 counts; // iters, color_iters, max_steps, julia
+  ivec4 flags; // adaptive, outputIsSRGB, unused, unused
+  vec4 hudEye,hudR,hudU,hudF,hudRect;
+  ivec4 hudState;
+  uvec4 hudText[54],hudFont[214];
+  vec4 fovea,post; ivec4 postFlags; uvec4 unusedMask; uvec4 preview[648];
+  vec4 prevR,prevU,prevF,prevOrigin,prevFrustum,temporal;
+} frame;
+#define par frame.par
+float speed = frame.viewportData.z;
+float time = frame.viewportData.w;
+float xres = frame.viewportData.x;
+float yres = frame.viewportData.y;
+vec3 iLightPos = frame.lightPositionPower.xyz;
+float iLightPower = frame.lightPositionPower.w;
+vec3 iLightDir = frame.lightDirection.xyz;
+float min_dist = frame.controls0.x;
+float ao_eps = frame.controls0.y;
+float ao_strength = frame.controls0.z;
+float glow_strength = frame.controls0.w;
+float dist_to_color = frame.controls1.x;
+float vr_pixel_angle = frame.controls1.y;
+float vr_min_epsilon = frame.controls1.z;
+int iters = frame.counts.x;
+int color_iters = frame.counts.y;
+int max_steps = frame.counts.z;
+bool julia = (frame.counts.w!=0);
+int vr_adaptive = frame.flags.x;
+
+bool bColoring=false;
+vec3 mcol;
+mat2 rmx;
+const vec4 p0=vec4(0.0,0.0,4.0,1.0);
+const vec3 rc=vec3(2.633,0.033,2.133);
+float DE(in vec3 z0){//amazing box by tglad
+	vec4 z = vec4(z0,1.0);
+	for (int n = 0; n < 4; n++) {
+		z.xyz=clamp(z.xyz, -1.0, 1.0) *2.0-z.xyz;
+		z*=2.0/clamp(dot(z.xyz,z.xyz),0.1,1.0);
+		z+=p0;
+		z.xy=z.xy*rmx;
+	}
+	if(bColoring)mcol+=vec3(0.7,0.6,0.4)+z.xyz*0.2;
+	z.xyz=max(abs(z.xyz)-rc,vec3(0.0));
+	return (length(z.xyz)-0.1)/z.w;
+}
+
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=5) buffer ProbeResult {float distance;} result;
+void main(){float tim=time*.25;float ct=cos(tim),st=sin(tim);rmx=mat2(ct,-st,st,ct);float v=abs(DE(vec3(frame.basisR.w,frame.basisU.w,frame.basisF.w)));result.distance=(isnan(v)||isinf(v))?uintBitsToFloat(0x7fc00000u):v;}

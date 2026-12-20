@@ -1,0 +1,75 @@
+pkleinian	0	knighty/Pkleinian	Knighty / Rrrola (base)	1	1	1	1	0	0
+pkleinian2	0	knighty/Pkleinian2	Knighty / Rrrola (base)	1	1	1	1	0	0
+pkleinian_menger2	0	knighty/Pkleinian-Menger2	Knighty / Rrrola (base)	1	1	1	1	0	0
+spentfuelrods	0	knighty/SpentFuelRods	Knighty / Rrrola (base)	1	1	1	1	0	0
+menger_sphere	0	menger-sphere	Marius / Knighty / Rrrola	1	1	1	1	0	0
+colonoscopy	1	colonoscopy	Rrrola (base)	1	1	1	1	0	0
+truchettentacles	1	shadertoy/truchettentacles	Unknown / not verified	1	0	0	1	0	0
+glassfield	5	shadertoy/glassfield	Kali	1	0	0	0	0	0
+angels	5	shadertoy/angels	Inigo Quilez	0	0	0	0	0	0
+starnursery	4	shadertoy/starnursery	Dave Hoskins / Inigo Quilez	0	0	0	0	0	0
+mandelbulb	0	mandelbulb	Rrrola (base)	1	1	1	1	0	0
+spacecave	1	shadertoy/spacecave	Unknown / not verified	1	0	0	1	0	0
+bloodvessel	1	glslsandbox/bloodvessel	Nicolas Robert (NRX)	1	0	0	1	0	0
+apollonian	0	shadertoy/apollonian	Inigo Quilez	1	1	0	1	0	0
+shadertoy_menger	0	shadertoy/menger	Syntopia	1	0	0	1	0	0
+fractalcondos	2	shadertoy/FractalCondos	eiffie	1	1	0	1	0	0
+ancient_temple	2	shadertoy/AncientTemple	Kali	1	1	1	1	0	0
+kali3d2	0	shadertoy/Kali3d2	Kali formula / IQ base; port author unknown	1	1	1	1	0	0
+parthenon	2	shadertoy/Parthenon	dr2	0	0	0	0	0	0
+legacy_spuds	5	Spuds	Unknown / not verified	0	1	1	0	0	0
+legacy_alexl	0	alexl	Rrrola (base)	1	1	1	1	0	0
+legacy_blend_menger_sphere	0	blend-menger-sphere	Knighty / Rrrola	1	1	1	1	0	0
+legacy_boxplorer	0	boxplorer	Rrrola (base)	1	1	1	1	0	0
+legacy_glslsandbox_hyperbolic	5	glslsandbox/hyperbolic	Kabuto	0	0	0	0	0	0
+legacy_glslsandbox_juggler	5	glslsandbox/juggler	@301z	0	0	0	0	0	0
+legacy_glslsandbox_starnest	4	glslsandbox/starnest	Pablo Roman Andrioli	0	1	0	0	0	0
+legacy_icosakifs_cfg_data	0	icosakifs.cfg.data	Rrrola / Knighty / Bermarte	1	1	1	1	0	0
+legacy_knighty_mandel	0	knighty/Mandel	Knighty / Rrrola (base)	1	1	1	1	0	0
+legacy_knighty_pkleinian_menger	0	knighty/Pkleinian-Menger	Knighty / Rrrola (base)	1	1	1	1	0	0
+legacy_mandalabeth_1522	0	mandalabeth-1522	Marius / Rrrola	0	1	1	0	0	0
+legacy_marius_1_cfg_data	0	marius-1.cfg.data	Rrrola (base)	1	1	1	1	0	0
+legacy_marius_2_cfg_data	0	marius-2.cfg.data	Rrrola (base)	1	1	1	1	0	0
+legacy_marius_3_cfg_data	0	marius-3.cfg.data	Rrrola (base)	1	1	1	1	0	0
+legacy_octakifs	0	octakifs	Rrrola / Knighty / Marius	1	1	1	1	0	0
+legacy_rotmenger	0	rotmenger	Rrrola / Knighty / Bermarte	1	1	1	1	0	0
+legacy_shadertoy_704_2	5	shadertoy/704.2	@paulofalcao	0	0	0	0	0	0
+legacy_shadertoy_anotherkalisetmod	0	shadertoy/AnotherKalisetMod	Unknown / not verified	0	1	0	0	0	0
+legacy_shadertoy_boxoflights	5	shadertoy/BoxOfLights	eiffie	0	1	0	0	0	0
+legacy_shadertoy_chainsandgears	5	shadertoy/ChainsAndGears	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_cooktorrance	5	shadertoy/CookTorrance	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_coyote	5	shadertoy/Coyote	Unknown / not verified	0	1	0	0	0	0
+legacy_shadertoy_cubicentanglement	5	shadertoy/CubicEntanglement	eiffie	0	0	0	0	0	0
+legacy_shadertoy_dedof	5	shadertoy/DEDof	eiffie	0	1	1	0	0	0
+legacy_shadertoy_decelerator	5	shadertoy/Decelerator	eiffie	0	1	0	0	0	0
+legacy_shadertoy_escapingfleet	4	shadertoy/EscapingFleet	eiffie	0	1	0	0	0	0
+legacy_shadertoy_furtrees	3	shadertoy/FurTrees	eiffie	0	0	0	0	0	0
+legacy_shadertoy_fuzzyfield	5	shadertoy/FuzzyField	eiffie	0	0	0	0	0	0
+legacy_shadertoy_generatorsredux	0	shadertoy/GeneratorsRedux	Kali / eiffie	1	0	0	0	0	0
+legacy_shadertoy_gyroid	5	shadertoy/Gyroid	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_institute	2	shadertoy/Institute	eiffie	0	0	0	0	0	0
+legacy_shadertoy_lightson	5	shadertoy/LightsOn	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_morningcity	2	shadertoy/MorningCity	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_socdel	5	shadertoy/SocDEL	eiffie	1	0	0	0	0	0
+legacy_shadertoy_tracecone	5	shadertoy/TraceCone	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_xyptonjtroz	0	shadertoy/Xyptonjtroz	nimitz	0	0	0	0	0	0
+legacy_shadertoy_elevated	3	shadertoy/elevated	Inigo Quilez	0	0	0	0	0	0
+legacy_shadertoy_hell	3	shadertoy/hell	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_mountains	3	shadertoy/mountains	Unknown / not verified	0	0	0	0	0	0
+legacy_speelplaats_kalibox3d	0	speelplaats/kalibox3d	Unknown / not verified	1	1	1	1	0	0
+legacy_shadertoy_abandonedbase	2	shadertoy/AbandonedBase	Reinder Nijhoff	0	0	0	0	0	0
+legacy_shadertoy_bacterium	5	shadertoy/Bacterium	Vinicius Graciano Santos	0	0	0	0	0	0
+legacy_shadertoy_brightonbeach	3	shadertoy/BrightonBeach	David Hoskins	0	0	0	0	0	0
+legacy_shadertoy_catacombs	1	shadertoy/catacombs	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_dreaming	5	shadertoy/Dreaming	Kali	0	0	0	0	0	0
+legacy_shadertoy_fishswimming	3	shadertoy/FishSwimming	Inigo Quilez	0	0	0	0	0	0
+legacy_shadertoy_glasseel	5	shadertoy/GlassEel	Kali	0	0	0	0	0	0
+legacy_shadertoy_insect	5	shadertoy/insect	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_luxojr	5	shadertoy/LuxoJr	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_mike	5	shadertoy/mike	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_monster	5	shadertoy/Monster	Inigo Quilez	0	0	0	0	0	0
+legacy_shadertoy_piano	2	shadertoy/piano	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_spacejewels	4	shadertoy/SpaceJewels	Unknown / not verified	0	1	0	0	0	0
+legacy_shadertoy_themine	1	shadertoy/TheMine	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_venice	2	shadertoy/Venice	Unknown / not verified	0	0	0	0	0	0
+legacy_shadertoy_worms	5	shadertoy/Worms	Inigo Quilez	0	0	0	0	0	0

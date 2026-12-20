@@ -1,0 +1,103 @@
+#version 450
+#define ST_OPENXR
+#define ST_NONE
+layout(std140, set=0, binding=0) uniform FrameData {
+  vec4 basisR, basisU, basisF, origin;
+  vec4 frustum; // left, right, down, up tangents
+  vec4 viewportData; // width, height, speed, time
+  vec3 par[10]; // array stride 16
+  vec4 lightPositionPower;
+  vec4 lightDirection;
+  vec4 controls0; // min_dist, ao_eps, ao_strength, glow_strength
+  vec4 controls1; // dist_to_color, pixel_angle, min_epsilon, reserved
+  ivec4 counts; // iters, color_iters, max_steps, julia
+  ivec4 flags; // adaptive, outputIsSRGB, unused, unused
+  vec4 hudEye,hudR,hudU,hudF,hudRect;
+  ivec4 hudState;
+  uvec4 hudText[54],hudFont[214];
+  vec4 fovea,post; ivec4 postFlags; uvec4 unusedMask; uvec4 preview[648];
+} frame;
+#define par frame.par
+#define speed frame.viewportData.z
+#define time frame.viewportData.w
+#define xres frame.viewportData.x
+#define yres frame.viewportData.y
+#define iLightPos frame.lightPositionPower.xyz
+#define iLightPower frame.lightPositionPower.w
+#define iLightDir frame.lightDirection.xyz
+#define min_dist frame.controls0.x
+#define ao_eps frame.controls0.y
+#define ao_strength frame.controls0.z
+#define glow_strength frame.controls0.w
+#define dist_to_color frame.controls1.x
+#define vr_pixel_angle frame.controls1.y
+#define vr_min_epsilon frame.controls1.z
+#define iters frame.counts.x
+#define color_iters frame.counts.y
+#define max_steps frame.counts.z
+#define julia (frame.counts.w!=0)
+#define vr_adaptive frame.flags.x
+vec3 eye,dir; float zoom;
+//"Glass Field" by Kali
+// From https://www.shadertoy.com/view/4ssGWr
+
+
+
+// Map to shadertoy expected vars
+float iGlobalTime = time;
+vec2 iResolution = vec2(xres, yres);
+
+#define lightcol1 vec3(1.,.295,.285)
+#define lightcol2 vec3(.285,.295,1.)
+
+//Rotation matrix by Syntopia
+mat3 rotmat(vec3 v, float angle)
+{
+	float c = cos(angle);
+	float s = sin(angle);
+	
+	return mat3(c + (1.0 - c) * v.x * v.x, (1.0 - c) * v.x * v.y - s * v.z, (1.0 - c) * v.x * v.z + s * v.y,
+		(1.0 - c) * v.x * v.y + s * v.z, c + (1.0 - c) * v.y * v.y, (1.0 - c) * v.y * v.z - s * v.x,
+		(1.0 - c) * v.x * v.z - s * v.y, (1.0 - c) * v.y * v.z + s * v.x, c + (1.0 - c) * v.z * v.z
+		);
+}
+
+//Smooth min by IQ
+float smin( float a, float b )
+{
+  float k = 0.5;
+	float h = clamp( 0.5 + 0.5*(b-a)/k, 0.0, 1.0 );
+	return mix( b, a, h ) - k*h*(1.0-h);
+}
+
+
+//Distance Field
+float de(vec3 pos) {
+	vec3 A=vec3(5.);
+	vec3 p = abs(A-mod(pos,2.0*A)); //tiling fold by Syntopia
+	float sph=length(p)-2.5;
+	float cyl=length(p.xy)-.4;
+	cyl=min(cyl,length(p.xz))-.4;
+	cyl=min(cyl,length(p.yz))-.4;
+	//cyl=min(cyl,length(p.yz-(cyl*.5)))-.4;
+  return smin(cyl,sph);
+}
+
+// finite difference normal
+vec3 normal(vec3 pos) {
+	vec3 e = vec3(0.0,0.001,0.0);
+	
+	return normalize(vec3(
+			de(pos+e.yxx)-de(pos-e.yxx),
+			de(pos+e.xyx)-de(pos-e.xyx),
+			de(pos+e.xxy)-de(pos-e.xxy)
+			)
+		);	
+}
+
+
+
+
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=5) buffer ProbeResult {float distance;} result;
+void main(){vec3 p=vec3(frame.basisR.w,frame.basisU.w,frame.basisF.w);eye=p;dir=frame.basisF.xyz;result.distance=de(p);}
