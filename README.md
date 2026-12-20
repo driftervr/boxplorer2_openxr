@@ -2,7 +2,7 @@
 
 Explore 3D fractals in real time, in a VR headset or on a desktop. Fly through a scene, change its geometry as you go.
 
-This is the modern overhaul of [Marius Schilder’s Boxplorer2](https://github.com/mschilder123/boxplorer2), itself an extension of Jan Kadlec’s original Boxplorer.
+This is an unofficial overhaul of [Marius Schilder’s Boxplorer2](https://github.com/mschilder123/boxplorer2), itself an extension of Jan Kadlec’s original Boxplorer.
 
 Back in 2013, Schilder added support for the original Oculus Rift DK1 and its glorious 640 × 800 pixels per eye.
 
