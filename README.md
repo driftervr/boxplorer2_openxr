@@ -2,7 +2,9 @@
 
 Explore 3D fractals in real time, in a VR headset or on a desktop. Fly through a scene, change its geometry as you go.
 
-This is my unofficial overhaul of [Marius Schilder’s Boxplorer2](https://github.com/mschilder123/boxplorer2), itself an extension of Jan Kadlec’s original Boxplorer.
+[![Boxplorer2 OpenXR Demo](https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=zE05nCSHl2E)
+
+This is the modern overhaul of [Marius Schilder’s Boxplorer2](https://github.com/mschilder123/boxplorer2), itself an extension of Jan Kadlec’s original Boxplorer.
 
 Back in 2013, Schilder added support for the original Oculus Rift DK1 and its glorious 640 × 800 pixels per eye.
 
@@ -46,7 +48,7 @@ You'll need 64-bit Windows 10 or 11, a Vulkan-capable GPU and current graphics d
 
 Open **Settings → Controls** for the gamepad layout.
 
-![Gamepad controls](docs/gamepad.svg)
+![Gamepad controls](Docs/gamepad.svg)
 
 ## Building from source
 
