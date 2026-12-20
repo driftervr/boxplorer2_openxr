@@ -80,7 +80,7 @@ See [Build instructions](BUILD.md) for SDK versions, paths and Windows build ste
 
 This mod took a veteran developer four months to build. 
 Just kidding. That’s roughly how much time I think AI saved me.
-I spent about 90% of my time testing, monitoring GPU performance and figuring out which optimizations worked well together. 
+I spent about 90% of the developping time testing, monitoring GPU performance and figuring out which optimizations worked well together. 
 Plenty of ideas went nowhere, but trying them was so quick I didn’t mind.
 Remember, LLMs are terrible sycophants. Asking one if your idea is good is like asking your mom if you’re handsome. ;-)
 
