@@ -9,7 +9,13 @@ Back in 2013, Schilder added support for the original Oculus Rift DK1 and its gl
 Thirteen years later, I figured it was time for an update.
 I rebuilt the renderer around Vulkan and OpenXR so we could go exploring again on modern hardware.
 
-[![Boxplorer2 OpenXR — Video demonstration](https://img.youtube.com/vi/OHOdKecTZoo/maxresdefault.jpg)](https://www.youtube.com/watch?v=OHOdKecTZoo)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=OHOdKecTZoo">
+    <img src="https://img.youtube.com/vi/OHOdKecTZoo/maxresdefault.jpg"
+         width="600"
+         alt="Boxplorer2 OpenXR — Video demonstration">
+  </a>
+</p>
 
 ## Features
 
