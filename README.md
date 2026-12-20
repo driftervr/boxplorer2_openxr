@@ -11,11 +11,9 @@ I rebuilt the renderer around Vulkan and OpenXR so we could go exploring again o
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=OHOdKecTZoo">
-    <img src="https://img.youtube.com/vi/OHOdKecTZoo/maxresdefault.jpg"
+    <img src="Docs/thumb_YT.png"
          width="600"
-         alt="Boxplorer2 OpenXR — Video demonstration">
-    <br>
-    <strong>▶ Watch the demo on YouTube</strong>
+         alt="Watch Boxplorer2 OpenXR on YouTube">
   </a>
 </p>
 
