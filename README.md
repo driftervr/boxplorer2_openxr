@@ -2,7 +2,7 @@
 
 Explore 3D fractals in real time, in a VR headset or on a desktop. Fly through a scene, change its geometry as you go.
 
-[!(https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg)](https://www.youtube.com/watch?v=zE05nCSHl2E)
+[!(https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg)](https://www.youtube.com/watch?v=zE05nCSHl2E)]
 
 This is the modern overhaul of [Marius Schilder’s Boxplorer2](https://github.com/mschilder123/boxplorer2), itself an extension of Jan Kadlec’s original Boxplorer.
 
