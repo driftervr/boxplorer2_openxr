@@ -14,6 +14,8 @@ I rebuilt the renderer around Vulkan and OpenXR so we could go exploring again o
     <img src="https://img.youtube.com/vi/OHOdKecTZoo/maxresdefault.jpg"
          width="600"
          alt="Boxplorer2 OpenXR — Video demonstration">
+    <br>
+    <strong>▶ Watch the demo on YouTube</strong>
   </a>
 </p>
 
@@ -54,7 +56,11 @@ You'll need 64-bit Windows 10 or 11, a Vulkan-capable GPU and current graphics d
 
 Open **Settings → Controls** for the gamepad layout.
 
-![Gamepad controls](Docs/gamepad.svg)
+<p align="center">
+  <img src="Docs/gamepad.svg"
+       width="600"
+       alt="Gamepad controls">
+</p>
 
 ## Building from source
 
