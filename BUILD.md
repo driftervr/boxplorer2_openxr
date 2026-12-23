@@ -67,18 +67,6 @@ The runtime has not been digitally signed by this builder. Follow the
 instructions under licenses/CODE_SIGNING.md in the finished runtime after
 obtaining a suitable certificate.
 
-This full edition has not been cleared for public redistribution.
 See the LICENSE file, runtime_docs/THIRD_PARTY_NOTICES.md and the shader license
 inventory. The original source archive contains the full source and notices.
 
-### Compact previews (V1.04)
-
-Factory thumbnails use 640 × 360 high-quality JPEG images. Windows Imaging Component decodes them on selection; legacy raw custom previews remain readable. The renderer and graphics profiles are unchanged.
-
-### Desktop upscaler persistence (V1.05)
-
-Each shader stores its Desktop upscaler and FSR/DLSS modes in `[graphics.desktop]` in its existing settings.ini. Settings are written on menu changes and read on shader loading, including the first shader at startup. VR settings are unaffected; compatibility checks still apply. New Desktop profiles start in Bilinear.
-
-### Wrap-around parameter navigation (V1.06)
-
-The Parameters grid now wraps in all four directions. Navigation skips unused cells, selecting the nearest available row or column in the requested direction and preferring the closest orthogonal cell. VR and Desktop share the same logic.
